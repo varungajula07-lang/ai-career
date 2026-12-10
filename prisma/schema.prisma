@@ -17,7 +17,7 @@ enum ApplicationStatus {
 }
 
 model User {
-  id            String   @id @default(cuid())
+  id            String   @id @default(uuid())
   name          String
   email         String   @unique
   emailVerified Boolean  @default(false)
@@ -28,21 +28,34 @@ model User {
   createdAt     DateTime @default(now())
   updatedAt     DateTime @updatedAt
 
-  sessions     Session[]
-  accounts     Account[]
-  resumes      Resume[]
-  skills       Skill[]
-  education    Education[]
-  experience   Experience[]
-  jobMatches   JobMatch[]
-  savedJobs    SavedJob[]
-  applications Application[]
+  sessions            Session[]
+  accounts            Account[]
+  resumes             Resume[]
+  skills              Skill[]
+  education           Education[]
+  experience          Experience[]
+  jobMatches          JobMatch[]
+  savedJobs           SavedJob[]
+  applications        Application[]
+  preferences         UserPreference?
+  assessments         Assessment[]
+  recommendations     CareerRecommendation[]
+  roadmaps            Roadmap[]
+  progress            UserProgress[]
+  savedResources      SavedResource[]
+  userProjects        UserProject[]
+  interviewSessions   InterviewSession[]
+  mentorConversations MentorConversation[]
+  notifications       Notification[]
+  aiUsageLogs         AIUsageLog[]
+  feedback            Feedback[]
+  auditLogs           AdminAuditLog[]
 
   @@map("users")
 }
 
 model Session {
-  id        String   @id @default(cuid())
+  id        String   @id @default(uuid())
   expiresAt DateTime
   token     String   @unique
   createdAt DateTime @default(now())
@@ -58,7 +71,7 @@ model Session {
 }
 
 model Account {
-  id                    String    @id @default(cuid())
+  id                    String    @id @default(uuid())
   accountId             String
   providerId            String
   userId                String
@@ -80,7 +93,7 @@ model Account {
 }
 
 model Verification {
-  id         String   @id @default(cuid())
+  id         String   @id @default(uuid())
   identifier String
   value      String
   expiresAt  DateTime
@@ -91,8 +104,28 @@ model Verification {
   @@map("verifications")
 }
 
+model UserPreference {
+  id                    String    @id @default(uuid())
+  userId                String    @unique
+  desiredRoles          String[]  @default([])
+  preferredLocations    String[]  @default([])
+  remotePreference      String?
+  preferredEmployment   String[]  @default([])
+  salaryMin             Int?
+  salaryMax             Int?
+  currency              String    @default("USD")
+  notificationSettings  Json?
+  onboardingCompletedAt DateTime?
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("user_preferences")
+}
+
 model Resume {
-  id           String   @id @default(cuid())
+  id           String   @id @default(uuid())
   userId       String
   fileName     String
   originalName String
@@ -105,17 +138,56 @@ model Resume {
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
 
-  user         User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  user         User             @relation(fields: [userId], references: [id], onDelete: Cascade)
   jobMatches   JobMatch[]
   applications Application[]
+  versions     ResumeVersion[]
+  analyses     ResumeAnalysis[]
 
   @@index([userId])
   @@index([userId, isPrimary])
   @@map("resumes")
 }
 
+model ResumeVersion {
+  id          String   @id @default(uuid())
+  resumeId    String
+  version     Int
+  fileName    String
+  storageKey  String   @unique
+  parsedText  String?  @db.Text
+  changeNotes String?  @db.Text
+  createdAt   DateTime @default(now())
+
+  resume   Resume           @relation(fields: [resumeId], references: [id], onDelete: Cascade)
+  analyses ResumeAnalysis[]
+
+  @@unique([resumeId, version])
+  @@index([resumeId, createdAt])
+  @@map("resume_versions")
+}
+
+model ResumeAnalysis {
+  id               String   @id @default(uuid())
+  resumeId         String
+  resumeVersionId  String?
+  score            Float?
+  summary          String?  @db.Text
+  strengths        Json?
+  improvementAreas Json?
+  extractedData    Json?
+  createdAt        DateTime @default(now())
+
+  resume        Resume         @relation(fields: [resumeId], references: [id], onDelete: Cascade)
+  resumeVersion ResumeVersion? @relation(fields: [resumeVersionId], references: [id], onDelete: SetNull)
+
+  @@index([resumeId, createdAt])
+  @@index([resumeVersionId])
+  @@map("resume_analyses")
+}
+
 model Skill {
-  id                String   @id @default(cuid())
+  id                String   @id @default(uuid())
   userId            String
   name              String
   level             String?
@@ -133,7 +205,7 @@ model Skill {
 }
 
 model Education {
-  id           String    @id @default(cuid())
+  id           String    @id @default(uuid())
   userId       String
   institution  String
   degree       String
@@ -152,7 +224,7 @@ model Education {
 }
 
 model Experience {
-  id          String    @id @default(cuid())
+  id          String    @id @default(uuid())
   userId      String
   company     String
   title       String
@@ -170,8 +242,264 @@ model Experience {
   @@map("experience")
 }
 
+model CareerCategory {
+  id          String   @id @default(uuid())
+  name        String   @unique
+  slug        String   @unique
+  description String?  @db.Text
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  careerPaths CareerPath[]
+
+  @@map("career_categories")
+}
+
+model CareerPath {
+  id               String   @id @default(uuid())
+  categoryId       String
+  name             String
+  slug             String   @unique
+  description      String?  @db.Text
+  overview         String?  @db.Text
+  averageSalaryMin Int?
+  averageSalaryMax Int?
+  currency         String   @default("USD")
+  demand           String?
+  isActive         Boolean  @default(true)
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  category        CareerCategory         @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  requirements    CareerRequirement[]
+  questions       AssessmentQuestion[]
+  recommendations CareerRecommendation[]
+  roadmaps        Roadmap[]
+  resources       Resource[]
+
+  @@index([categoryId, isActive])
+  @@index([name])
+  @@map("career_paths")
+}
+
+model CareerRequirement {
+  id              String   @id @default(uuid())
+  careerPathId    String
+  name            String
+  description     String?  @db.Text
+  requirementType String   @default("SKILL")
+  importance      Int      @default(1)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  careerPath CareerPath @relation(fields: [careerPathId], references: [id], onDelete: Cascade)
+
+  @@unique([careerPathId, name])
+  @@index([careerPathId, requirementType])
+  @@map("career_requirements")
+}
+
+model AssessmentQuestion {
+  id           String   @id @default(uuid())
+  careerPathId String?
+  prompt       String   @db.Text
+  questionType String   @default("MULTIPLE_CHOICE")
+  options      Json?
+  category     String?
+  difficulty   String?
+  isActive     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  careerPath CareerPath?        @relation(fields: [careerPathId], references: [id], onDelete: SetNull)
+  answers    AssessmentAnswer[]
+
+  @@index([careerPathId, isActive])
+  @@index([category, difficulty])
+  @@map("assessment_questions")
+}
+
+model Assessment {
+  id             String    @id @default(uuid())
+  userId         String
+  title          String
+  assessmentType String    @default("CAREER")
+  status         String    @default("IN_PROGRESS")
+  startedAt      DateTime  @default(now())
+  completedAt    DateTime?
+  score          Float?
+  result         Json?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  user            User                   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  answers         AssessmentAnswer[]
+  recommendations CareerRecommendation[]
+
+  @@index([userId, status])
+  @@index([userId, createdAt])
+  @@map("assessments")
+}
+
+model AssessmentAnswer {
+  id           String   @id @default(uuid())
+  assessmentId String
+  questionId   String
+  answer       Json
+  score        Float?
+  answeredAt   DateTime @default(now())
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  assessment Assessment         @relation(fields: [assessmentId], references: [id], onDelete: Cascade)
+  question   AssessmentQuestion @relation(fields: [questionId], references: [id], onDelete: Restrict)
+
+  @@unique([assessmentId, questionId])
+  @@index([questionId])
+  @@map("assessment_answers")
+}
+
+model CareerRecommendation {
+  id           String   @id @default(uuid())
+  userId       String
+  careerPathId String
+  assessmentId String?
+  score        Float
+  rationale    String?  @db.Text
+  rank         Int?
+  createdAt    DateTime @default(now())
+
+  user       User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  careerPath CareerPath  @relation(fields: [careerPathId], references: [id], onDelete: Cascade)
+  assessment Assessment? @relation(fields: [assessmentId], references: [id], onDelete: SetNull)
+  roadmaps   Roadmap[]
+
+  @@unique([userId, careerPathId, assessmentId])
+  @@index([userId, score])
+  @@index([careerPathId])
+  @@map("career_recommendations")
+}
+
+model Roadmap {
+  id                     String    @id @default(uuid())
+  userId                 String
+  careerPathId           String?
+  careerRecommendationId String?
+  title                  String
+  description            String?   @db.Text
+  status                 String    @default("ACTIVE")
+  startedAt              DateTime?
+  targetDate             DateTime?
+  completedAt            DateTime?
+  createdAt              DateTime  @default(now())
+  updatedAt              DateTime  @updatedAt
+
+  user                 User                  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  careerPath           CareerPath?           @relation(fields: [careerPathId], references: [id], onDelete: SetNull)
+  careerRecommendation CareerRecommendation? @relation(fields: [careerRecommendationId], references: [id], onDelete: SetNull)
+  stages               RoadmapStage[]
+
+  @@index([userId, status])
+  @@index([careerPathId])
+  @@map("roadmaps")
+}
+
+model RoadmapStage {
+  id          String    @id @default(uuid())
+  roadmapId   String
+  title       String
+  description String?   @db.Text
+  position    Int
+  targetDate  DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  roadmap Roadmap       @relation(fields: [roadmapId], references: [id], onDelete: Cascade)
+  tasks   RoadmapTask[]
+
+  @@unique([roadmapId, position])
+  @@index([roadmapId])
+  @@map("roadmap_stages")
+}
+
+model RoadmapTask {
+  id             String   @id @default(uuid())
+  stageId        String
+  title          String
+  description    String?  @db.Text
+  resourceUrl    String?
+  position       Int
+  estimatedHours Int?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  stage    RoadmapStage   @relation(fields: [stageId], references: [id], onDelete: Cascade)
+  progress UserProgress[]
+
+  @@unique([stageId, position])
+  @@index([stageId])
+  @@map("roadmap_tasks")
+}
+
+model UserProgress {
+  id          String    @id @default(uuid())
+  userId      String
+  taskId      String
+  status      String    @default("NOT_STARTED")
+  progress    Int       @default(0)
+  startedAt   DateTime?
+  completedAt DateTime?
+  notes       String?   @db.Text
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  user User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  task RoadmapTask @relation(fields: [taskId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, taskId])
+  @@index([userId, status])
+  @@index([taskId])
+  @@map("user_progress")
+}
+
+model Resource {
+  id           String   @id @default(uuid())
+  careerPathId String?
+  title        String
+  description  String?  @db.Text
+  resourceType String
+  url          String
+  provider     String?
+  tags         String[] @default([])
+  isActive     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  careerPath     CareerPath?     @relation(fields: [careerPathId], references: [id], onDelete: SetNull)
+  savedResources SavedResource[]
+
+  @@index([careerPathId, isActive])
+  @@index([resourceType])
+  @@map("resources")
+}
+
+model SavedResource {
+  id         String   @id @default(uuid())
+  userId     String
+  resourceId String
+  notes      String?  @db.Text
+  createdAt  DateTime @default(now())
+
+  user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  resource Resource @relation(fields: [resourceId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, resourceId])
+  @@index([userId, createdAt])
+  @@map("saved_resources")
+}
+
 model Job {
-  id             String    @id @default(cuid())
+  id             String   @id @default(uuid())
   title          String
   company        String
   location       String?
@@ -179,19 +507,21 @@ model Job {
   remoteType     String?
   salaryMin      Int?
   salaryMax      Int?
-  currency       String    @default("USD")
-  description    String    @db.Text
-  requirements   String?   @db.Text
+  currency       String   @default("USD")
+  description    String   @db.Text
+  requirements   String?  @db.Text
   skillsRequired String[]
   sourceUrl      String?
-  isActive       Boolean   @default(true)
-  postedAt       DateTime  @default(now())
-  createdAt      DateTime  @default(now())
-  updatedAt      DateTime  @updatedAt
+  isActive       Boolean  @default(true)
+  postedAt       DateTime @default(now())
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
 
-  jobMatches   JobMatch[]
-  savedJobs    SavedJob[]
-  applications Application[]
+  jobSkills         JobSkill[]
+  jobMatches        JobMatch[]
+  savedJobs         SavedJob[]
+  applications      Application[]
+  interviewSessions InterviewSession[]
 
   @@index([isActive, postedAt])
   @@index([company])
@@ -199,8 +529,22 @@ model Job {
   @@map("jobs")
 }
 
+model JobSkill {
+  id        String   @id @default(uuid())
+  jobId     String
+  name      String
+  required  Boolean  @default(true)
+  createdAt DateTime @default(now())
+
+  job Job @relation(fields: [jobId], references: [id], onDelete: Cascade)
+
+  @@unique([jobId, name])
+  @@index([name])
+  @@map("job_skills")
+}
+
 model JobMatch {
-  id            String   @id @default(cuid())
+  id            String   @id @default(uuid())
   userId        String
   jobId         String
   resumeId      String?
@@ -222,7 +566,7 @@ model JobMatch {
 }
 
 model SavedJob {
-  id        String   @id @default(cuid())
+  id        String   @id @default(uuid())
   userId    String
   jobId     String
   notes     String?  @db.Text
@@ -238,7 +582,7 @@ model SavedJob {
 }
 
 model Application {
-  id          String            @id @default(cuid())
+  id          String            @id @default(uuid())
   userId      String
   jobId       String
   resumeId    String?
@@ -257,4 +601,199 @@ model Application {
   @@index([userId, status])
   @@index([jobId])
   @@map("applications")
+}
+
+model Project {
+  id          String   @id @default(uuid())
+  name        String
+  description String?  @db.Text
+  category    String?
+  skills      String[] @default([])
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  userProjects UserProject[]
+
+  @@index([category, isActive])
+  @@map("projects")
+}
+
+model UserProject {
+  id            String    @id @default(uuid())
+  userId        String
+  projectId     String?
+  title         String
+  description   String?   @db.Text
+  projectUrl    String?
+  repositoryUrl String?
+  startedAt     DateTime?
+  completedAt   DateTime?
+  isFeatured    Boolean   @default(false)
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  user    User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  project Project? @relation(fields: [projectId], references: [id], onDelete: SetNull)
+
+  @@index([userId, isFeatured])
+  @@index([projectId])
+  @@map("user_projects")
+}
+
+model InterviewQuestion {
+  id              String   @id @default(uuid())
+  question        String   @db.Text
+  category        String?
+  difficulty      String?
+  role            String?
+  suggestedAnswer String?  @db.Text
+  isActive        Boolean  @default(true)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  answers InterviewAnswer[]
+
+  @@index([category, difficulty, isActive])
+  @@map("interview_questions")
+}
+
+model InterviewSession {
+  id          String    @id @default(uuid())
+  userId      String
+  jobId       String?
+  title       String?
+  status      String    @default("IN_PROGRESS")
+  startedAt   DateTime  @default(now())
+  completedAt DateTime?
+  feedback    Json?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  user    User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  job     Job?              @relation(fields: [jobId], references: [id], onDelete: SetNull)
+  answers InterviewAnswer[]
+
+  @@index([userId, status])
+  @@index([jobId])
+  @@map("interview_sessions")
+}
+
+model InterviewAnswer {
+  id                 String   @id @default(uuid())
+  interviewSessionId String
+  questionId         String
+  answer             String   @db.Text
+  feedback           String?  @db.Text
+  score              Float?
+  answeredAt         DateTime @default(now())
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+
+  interviewSession InterviewSession  @relation(fields: [interviewSessionId], references: [id], onDelete: Cascade)
+  question         InterviewQuestion @relation(fields: [questionId], references: [id], onDelete: Restrict)
+
+  @@unique([interviewSessionId, questionId])
+  @@index([questionId])
+  @@map("interview_answers")
+}
+
+model MentorConversation {
+  id        String   @id @default(uuid())
+  userId    String
+  title     String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user     User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  messages MentorMessage[]
+
+  @@index([userId, updatedAt])
+  @@map("mentor_conversations")
+}
+
+model MentorMessage {
+  id             String   @id @default(uuid())
+  conversationId String
+  role           String
+  content        String   @db.Text
+  metadata       Json?
+  createdAt      DateTime @default(now())
+
+  conversation MentorConversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+
+  @@index([conversationId, createdAt])
+  @@map("mentor_messages")
+}
+
+model Notification {
+  id        String    @id @default(uuid())
+  userId    String
+  type      String
+  title     String
+  body      String?   @db.Text
+  data      Json?
+  readAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, readAt, createdAt])
+  @@map("notifications")
+}
+
+model AIUsageLog {
+  id           String   @id @default(uuid())
+  userId       String?
+  provider     String
+  model        String
+  operation    String
+  inputTokens  Int      @default(0)
+  outputTokens Int      @default(0)
+  cost         Decimal? @db.Decimal(12, 6)
+  requestId    String?
+  metadata     Json?
+  createdAt    DateTime @default(now())
+
+  user User? @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([userId, createdAt])
+  @@index([provider, model, createdAt])
+  @@index([requestId])
+  @@map("ai_usage_logs")
+}
+
+model Feedback {
+  id         String   @id @default(uuid())
+  userId     String?
+  category   String
+  rating     Int?
+  message    String   @db.Text
+  targetType String?
+  targetId   String?
+  createdAt  DateTime @default(now())
+
+  user User? @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([userId, createdAt])
+  @@index([targetType, targetId])
+  @@map("feedback")
+}
+
+model AdminAuditLog {
+  id         String   @id @default(uuid())
+  actorId    String?
+  action     String
+  entityType String
+  entityId   String?
+  details    Json?
+  ipAddress  String?
+  createdAt  DateTime @default(now())
+
+  actor User? @relation(fields: [actorId], references: [id], onDelete: SetNull)
+
+  @@index([actorId, createdAt])
+  @@index([entityType, entityId])
+  @@index([action, createdAt])
+  @@map("admin_audit_logs")
 }

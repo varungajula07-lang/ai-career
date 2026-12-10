@@ -475,14 +475,6 @@ export type SkillUncheckedUpdateManyWithoutUserNestedInput = {
   deleteMany?: Prisma.SkillScalarWhereInput | Prisma.SkillScalarWhereInput[]
 }
 
-export type NullableIntFieldUpdateOperationsInput = {
-  set?: number | null
-  increment?: number
-  decrement?: number
-  multiply?: number
-  divide?: number
-}
-
 export type SkillCreateWithoutUserInput = {
   id?: string
   name: string

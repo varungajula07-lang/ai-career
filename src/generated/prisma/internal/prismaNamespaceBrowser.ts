@@ -55,14 +55,42 @@ export const ModelName = {
   Session: 'Session',
   Account: 'Account',
   Verification: 'Verification',
+  UserPreference: 'UserPreference',
   Resume: 'Resume',
+  ResumeVersion: 'ResumeVersion',
+  ResumeAnalysis: 'ResumeAnalysis',
   Skill: 'Skill',
   Education: 'Education',
   Experience: 'Experience',
+  CareerCategory: 'CareerCategory',
+  CareerPath: 'CareerPath',
+  CareerRequirement: 'CareerRequirement',
+  AssessmentQuestion: 'AssessmentQuestion',
+  Assessment: 'Assessment',
+  AssessmentAnswer: 'AssessmentAnswer',
+  CareerRecommendation: 'CareerRecommendation',
+  Roadmap: 'Roadmap',
+  RoadmapStage: 'RoadmapStage',
+  RoadmapTask: 'RoadmapTask',
+  UserProgress: 'UserProgress',
+  Resource: 'Resource',
+  SavedResource: 'SavedResource',
   Job: 'Job',
+  JobSkill: 'JobSkill',
   JobMatch: 'JobMatch',
   SavedJob: 'SavedJob',
-  Application: 'Application'
+  Application: 'Application',
+  Project: 'Project',
+  UserProject: 'UserProject',
+  InterviewQuestion: 'InterviewQuestion',
+  InterviewSession: 'InterviewSession',
+  InterviewAnswer: 'InterviewAnswer',
+  MentorConversation: 'MentorConversation',
+  MentorMessage: 'MentorMessage',
+  Notification: 'Notification',
+  AIUsageLog: 'AIUsageLog',
+  Feedback: 'Feedback',
+  AdminAuditLog: 'AdminAuditLog'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -142,6 +170,25 @@ export const VerificationScalarFieldEnum = {
 export type VerificationScalarFieldEnum = (typeof VerificationScalarFieldEnum)[keyof typeof VerificationScalarFieldEnum]
 
 
+export const UserPreferenceScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  desiredRoles: 'desiredRoles',
+  preferredLocations: 'preferredLocations',
+  remotePreference: 'remotePreference',
+  preferredEmployment: 'preferredEmployment',
+  salaryMin: 'salaryMin',
+  salaryMax: 'salaryMax',
+  currency: 'currency',
+  notificationSettings: 'notificationSettings',
+  onboardingCompletedAt: 'onboardingCompletedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type UserPreferenceScalarFieldEnum = (typeof UserPreferenceScalarFieldEnum)[keyof typeof UserPreferenceScalarFieldEnum]
+
+
 export const ResumeScalarFieldEnum = {
   id: 'id',
   userId: 'userId',
@@ -158,6 +205,35 @@ export const ResumeScalarFieldEnum = {
 } as const
 
 export type ResumeScalarFieldEnum = (typeof ResumeScalarFieldEnum)[keyof typeof ResumeScalarFieldEnum]
+
+
+export const ResumeVersionScalarFieldEnum = {
+  id: 'id',
+  resumeId: 'resumeId',
+  version: 'version',
+  fileName: 'fileName',
+  storageKey: 'storageKey',
+  parsedText: 'parsedText',
+  changeNotes: 'changeNotes',
+  createdAt: 'createdAt'
+} as const
+
+export type ResumeVersionScalarFieldEnum = (typeof ResumeVersionScalarFieldEnum)[keyof typeof ResumeVersionScalarFieldEnum]
+
+
+export const ResumeAnalysisScalarFieldEnum = {
+  id: 'id',
+  resumeId: 'resumeId',
+  resumeVersionId: 'resumeVersionId',
+  score: 'score',
+  summary: 'summary',
+  strengths: 'strengths',
+  improvementAreas: 'improvementAreas',
+  extractedData: 'extractedData',
+  createdAt: 'createdAt'
+} as const
+
+export type ResumeAnalysisScalarFieldEnum = (typeof ResumeAnalysisScalarFieldEnum)[keyof typeof ResumeAnalysisScalarFieldEnum]
 
 
 export const SkillScalarFieldEnum = {
@@ -208,6 +284,203 @@ export const ExperienceScalarFieldEnum = {
 export type ExperienceScalarFieldEnum = (typeof ExperienceScalarFieldEnum)[keyof typeof ExperienceScalarFieldEnum]
 
 
+export const CareerCategoryScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  slug: 'slug',
+  description: 'description',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type CareerCategoryScalarFieldEnum = (typeof CareerCategoryScalarFieldEnum)[keyof typeof CareerCategoryScalarFieldEnum]
+
+
+export const CareerPathScalarFieldEnum = {
+  id: 'id',
+  categoryId: 'categoryId',
+  name: 'name',
+  slug: 'slug',
+  description: 'description',
+  overview: 'overview',
+  averageSalaryMin: 'averageSalaryMin',
+  averageSalaryMax: 'averageSalaryMax',
+  currency: 'currency',
+  demand: 'demand',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type CareerPathScalarFieldEnum = (typeof CareerPathScalarFieldEnum)[keyof typeof CareerPathScalarFieldEnum]
+
+
+export const CareerRequirementScalarFieldEnum = {
+  id: 'id',
+  careerPathId: 'careerPathId',
+  name: 'name',
+  description: 'description',
+  requirementType: 'requirementType',
+  importance: 'importance',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type CareerRequirementScalarFieldEnum = (typeof CareerRequirementScalarFieldEnum)[keyof typeof CareerRequirementScalarFieldEnum]
+
+
+export const AssessmentQuestionScalarFieldEnum = {
+  id: 'id',
+  careerPathId: 'careerPathId',
+  prompt: 'prompt',
+  questionType: 'questionType',
+  options: 'options',
+  category: 'category',
+  difficulty: 'difficulty',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type AssessmentQuestionScalarFieldEnum = (typeof AssessmentQuestionScalarFieldEnum)[keyof typeof AssessmentQuestionScalarFieldEnum]
+
+
+export const AssessmentScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  title: 'title',
+  assessmentType: 'assessmentType',
+  status: 'status',
+  startedAt: 'startedAt',
+  completedAt: 'completedAt',
+  score: 'score',
+  result: 'result',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type AssessmentScalarFieldEnum = (typeof AssessmentScalarFieldEnum)[keyof typeof AssessmentScalarFieldEnum]
+
+
+export const AssessmentAnswerScalarFieldEnum = {
+  id: 'id',
+  assessmentId: 'assessmentId',
+  questionId: 'questionId',
+  answer: 'answer',
+  score: 'score',
+  answeredAt: 'answeredAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type AssessmentAnswerScalarFieldEnum = (typeof AssessmentAnswerScalarFieldEnum)[keyof typeof AssessmentAnswerScalarFieldEnum]
+
+
+export const CareerRecommendationScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  careerPathId: 'careerPathId',
+  assessmentId: 'assessmentId',
+  score: 'score',
+  rationale: 'rationale',
+  rank: 'rank',
+  createdAt: 'createdAt'
+} as const
+
+export type CareerRecommendationScalarFieldEnum = (typeof CareerRecommendationScalarFieldEnum)[keyof typeof CareerRecommendationScalarFieldEnum]
+
+
+export const RoadmapScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  careerPathId: 'careerPathId',
+  careerRecommendationId: 'careerRecommendationId',
+  title: 'title',
+  description: 'description',
+  status: 'status',
+  startedAt: 'startedAt',
+  targetDate: 'targetDate',
+  completedAt: 'completedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type RoadmapScalarFieldEnum = (typeof RoadmapScalarFieldEnum)[keyof typeof RoadmapScalarFieldEnum]
+
+
+export const RoadmapStageScalarFieldEnum = {
+  id: 'id',
+  roadmapId: 'roadmapId',
+  title: 'title',
+  description: 'description',
+  position: 'position',
+  targetDate: 'targetDate',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type RoadmapStageScalarFieldEnum = (typeof RoadmapStageScalarFieldEnum)[keyof typeof RoadmapStageScalarFieldEnum]
+
+
+export const RoadmapTaskScalarFieldEnum = {
+  id: 'id',
+  stageId: 'stageId',
+  title: 'title',
+  description: 'description',
+  resourceUrl: 'resourceUrl',
+  position: 'position',
+  estimatedHours: 'estimatedHours',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type RoadmapTaskScalarFieldEnum = (typeof RoadmapTaskScalarFieldEnum)[keyof typeof RoadmapTaskScalarFieldEnum]
+
+
+export const UserProgressScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  taskId: 'taskId',
+  status: 'status',
+  progress: 'progress',
+  startedAt: 'startedAt',
+  completedAt: 'completedAt',
+  notes: 'notes',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type UserProgressScalarFieldEnum = (typeof UserProgressScalarFieldEnum)[keyof typeof UserProgressScalarFieldEnum]
+
+
+export const ResourceScalarFieldEnum = {
+  id: 'id',
+  careerPathId: 'careerPathId',
+  title: 'title',
+  description: 'description',
+  resourceType: 'resourceType',
+  url: 'url',
+  provider: 'provider',
+  tags: 'tags',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ResourceScalarFieldEnum = (typeof ResourceScalarFieldEnum)[keyof typeof ResourceScalarFieldEnum]
+
+
+export const SavedResourceScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  resourceId: 'resourceId',
+  notes: 'notes',
+  createdAt: 'createdAt'
+} as const
+
+export type SavedResourceScalarFieldEnum = (typeof SavedResourceScalarFieldEnum)[keyof typeof SavedResourceScalarFieldEnum]
+
+
 export const JobScalarFieldEnum = {
   id: 'id',
   title: 'title',
@@ -229,6 +502,17 @@ export const JobScalarFieldEnum = {
 } as const
 
 export type JobScalarFieldEnum = (typeof JobScalarFieldEnum)[keyof typeof JobScalarFieldEnum]
+
+
+export const JobSkillScalarFieldEnum = {
+  id: 'id',
+  jobId: 'jobId',
+  name: 'name',
+  required: 'required',
+  createdAt: 'createdAt'
+} as const
+
+export type JobSkillScalarFieldEnum = (typeof JobSkillScalarFieldEnum)[keyof typeof JobSkillScalarFieldEnum]
 
 
 export const JobMatchScalarFieldEnum = {
@@ -274,12 +558,187 @@ export const ApplicationScalarFieldEnum = {
 export type ApplicationScalarFieldEnum = (typeof ApplicationScalarFieldEnum)[keyof typeof ApplicationScalarFieldEnum]
 
 
+export const ProjectScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  description: 'description',
+  category: 'category',
+  skills: 'skills',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ProjectScalarFieldEnum = (typeof ProjectScalarFieldEnum)[keyof typeof ProjectScalarFieldEnum]
+
+
+export const UserProjectScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  projectId: 'projectId',
+  title: 'title',
+  description: 'description',
+  projectUrl: 'projectUrl',
+  repositoryUrl: 'repositoryUrl',
+  startedAt: 'startedAt',
+  completedAt: 'completedAt',
+  isFeatured: 'isFeatured',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type UserProjectScalarFieldEnum = (typeof UserProjectScalarFieldEnum)[keyof typeof UserProjectScalarFieldEnum]
+
+
+export const InterviewQuestionScalarFieldEnum = {
+  id: 'id',
+  question: 'question',
+  category: 'category',
+  difficulty: 'difficulty',
+  role: 'role',
+  suggestedAnswer: 'suggestedAnswer',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type InterviewQuestionScalarFieldEnum = (typeof InterviewQuestionScalarFieldEnum)[keyof typeof InterviewQuestionScalarFieldEnum]
+
+
+export const InterviewSessionScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  jobId: 'jobId',
+  title: 'title',
+  status: 'status',
+  startedAt: 'startedAt',
+  completedAt: 'completedAt',
+  feedback: 'feedback',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type InterviewSessionScalarFieldEnum = (typeof InterviewSessionScalarFieldEnum)[keyof typeof InterviewSessionScalarFieldEnum]
+
+
+export const InterviewAnswerScalarFieldEnum = {
+  id: 'id',
+  interviewSessionId: 'interviewSessionId',
+  questionId: 'questionId',
+  answer: 'answer',
+  feedback: 'feedback',
+  score: 'score',
+  answeredAt: 'answeredAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type InterviewAnswerScalarFieldEnum = (typeof InterviewAnswerScalarFieldEnum)[keyof typeof InterviewAnswerScalarFieldEnum]
+
+
+export const MentorConversationScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  title: 'title',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type MentorConversationScalarFieldEnum = (typeof MentorConversationScalarFieldEnum)[keyof typeof MentorConversationScalarFieldEnum]
+
+
+export const MentorMessageScalarFieldEnum = {
+  id: 'id',
+  conversationId: 'conversationId',
+  role: 'role',
+  content: 'content',
+  metadata: 'metadata',
+  createdAt: 'createdAt'
+} as const
+
+export type MentorMessageScalarFieldEnum = (typeof MentorMessageScalarFieldEnum)[keyof typeof MentorMessageScalarFieldEnum]
+
+
+export const NotificationScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  type: 'type',
+  title: 'title',
+  body: 'body',
+  data: 'data',
+  readAt: 'readAt',
+  createdAt: 'createdAt'
+} as const
+
+export type NotificationScalarFieldEnum = (typeof NotificationScalarFieldEnum)[keyof typeof NotificationScalarFieldEnum]
+
+
+export const AIUsageLogScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  provider: 'provider',
+  model: 'model',
+  operation: 'operation',
+  inputTokens: 'inputTokens',
+  outputTokens: 'outputTokens',
+  cost: 'cost',
+  requestId: 'requestId',
+  metadata: 'metadata',
+  createdAt: 'createdAt'
+} as const
+
+export type AIUsageLogScalarFieldEnum = (typeof AIUsageLogScalarFieldEnum)[keyof typeof AIUsageLogScalarFieldEnum]
+
+
+export const FeedbackScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  category: 'category',
+  rating: 'rating',
+  message: 'message',
+  targetType: 'targetType',
+  targetId: 'targetId',
+  createdAt: 'createdAt'
+} as const
+
+export type FeedbackScalarFieldEnum = (typeof FeedbackScalarFieldEnum)[keyof typeof FeedbackScalarFieldEnum]
+
+
+export const AdminAuditLogScalarFieldEnum = {
+  id: 'id',
+  actorId: 'actorId',
+  action: 'action',
+  entityType: 'entityType',
+  entityId: 'entityId',
+  details: 'details',
+  ipAddress: 'ipAddress',
+  createdAt: 'createdAt'
+} as const
+
+export type AdminAuditLogScalarFieldEnum = (typeof AdminAuditLogScalarFieldEnum)[keyof typeof AdminAuditLogScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
 } as const
 
 export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
+
+
+export const NullableJsonNullValueInput = {
+  DbNull: DbNull,
+  JsonNull: JsonNull
+} as const
+
+export type NullableJsonNullValueInput = (typeof NullableJsonNullValueInput)[keyof typeof NullableJsonNullValueInput]
+
+
+export const JsonNullValueInput = {
+  JsonNull: JsonNull
+} as const
+
+export type JsonNullValueInput = (typeof JsonNullValueInput)[keyof typeof JsonNullValueInput]
 
 
 export const QueryMode = {
@@ -296,4 +755,13 @@ export const NullsOrder = {
 } as const
 
 export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
+
+
+export const JsonNullValueFilter = {
+  DbNull: DbNull,
+  JsonNull: JsonNull,
+  AnyNull: AnyNull
+} as const
+
+export type JsonNullValueFilter = (typeof JsonNullValueFilter)[keyof typeof JsonNullValueFilter]
 

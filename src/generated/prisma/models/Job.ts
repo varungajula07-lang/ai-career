@@ -312,9 +312,11 @@ export type JobWhereInput = {
   postedAt?: Prisma.DateTimeFilter<"Job"> | Date | string
   createdAt?: Prisma.DateTimeFilter<"Job"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Job"> | Date | string
+  jobSkills?: Prisma.JobSkillListRelationFilter
   jobMatches?: Prisma.JobMatchListRelationFilter
   savedJobs?: Prisma.SavedJobListRelationFilter
   applications?: Prisma.ApplicationListRelationFilter
+  interviewSessions?: Prisma.InterviewSessionListRelationFilter
 }
 
 export type JobOrderByWithRelationInput = {
@@ -335,9 +337,11 @@ export type JobOrderByWithRelationInput = {
   postedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  jobSkills?: Prisma.JobSkillOrderByRelationAggregateInput
   jobMatches?: Prisma.JobMatchOrderByRelationAggregateInput
   savedJobs?: Prisma.SavedJobOrderByRelationAggregateInput
   applications?: Prisma.ApplicationOrderByRelationAggregateInput
+  interviewSessions?: Prisma.InterviewSessionOrderByRelationAggregateInput
 }
 
 export type JobWhereUniqueInput = Prisma.AtLeast<{
@@ -361,9 +365,11 @@ export type JobWhereUniqueInput = Prisma.AtLeast<{
   postedAt?: Prisma.DateTimeFilter<"Job"> | Date | string
   createdAt?: Prisma.DateTimeFilter<"Job"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Job"> | Date | string
+  jobSkills?: Prisma.JobSkillListRelationFilter
   jobMatches?: Prisma.JobMatchListRelationFilter
   savedJobs?: Prisma.SavedJobListRelationFilter
   applications?: Prisma.ApplicationListRelationFilter
+  interviewSessions?: Prisma.InterviewSessionListRelationFilter
 }, "id">
 
 export type JobOrderByWithAggregationInput = {
@@ -432,9 +438,11 @@ export type JobCreateInput = {
   postedAt?: Date | string
   createdAt?: Date | string
   updatedAt?: Date | string
+  jobSkills?: Prisma.JobSkillCreateNestedManyWithoutJobInput
   jobMatches?: Prisma.JobMatchCreateNestedManyWithoutJobInput
   savedJobs?: Prisma.SavedJobCreateNestedManyWithoutJobInput
   applications?: Prisma.ApplicationCreateNestedManyWithoutJobInput
+  interviewSessions?: Prisma.InterviewSessionCreateNestedManyWithoutJobInput
 }
 
 export type JobUncheckedCreateInput = {
@@ -455,9 +463,11 @@ export type JobUncheckedCreateInput = {
   postedAt?: Date | string
   createdAt?: Date | string
   updatedAt?: Date | string
+  jobSkills?: Prisma.JobSkillUncheckedCreateNestedManyWithoutJobInput
   jobMatches?: Prisma.JobMatchUncheckedCreateNestedManyWithoutJobInput
   savedJobs?: Prisma.SavedJobUncheckedCreateNestedManyWithoutJobInput
   applications?: Prisma.ApplicationUncheckedCreateNestedManyWithoutJobInput
+  interviewSessions?: Prisma.InterviewSessionUncheckedCreateNestedManyWithoutJobInput
 }
 
 export type JobUpdateInput = {
@@ -478,9 +488,11 @@ export type JobUpdateInput = {
   postedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  jobSkills?: Prisma.JobSkillUpdateManyWithoutJobNestedInput
   jobMatches?: Prisma.JobMatchUpdateManyWithoutJobNestedInput
   savedJobs?: Prisma.SavedJobUpdateManyWithoutJobNestedInput
   applications?: Prisma.ApplicationUpdateManyWithoutJobNestedInput
+  interviewSessions?: Prisma.InterviewSessionUpdateManyWithoutJobNestedInput
 }
 
 export type JobUncheckedUpdateInput = {
@@ -501,9 +513,11 @@ export type JobUncheckedUpdateInput = {
   postedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  jobSkills?: Prisma.JobSkillUncheckedUpdateManyWithoutJobNestedInput
   jobMatches?: Prisma.JobMatchUncheckedUpdateManyWithoutJobNestedInput
   savedJobs?: Prisma.SavedJobUncheckedUpdateManyWithoutJobNestedInput
   applications?: Prisma.ApplicationUncheckedUpdateManyWithoutJobNestedInput
+  interviewSessions?: Prisma.InterviewSessionUncheckedUpdateManyWithoutJobNestedInput
 }
 
 export type JobCreateManyInput = {
@@ -564,14 +578,6 @@ export type JobUncheckedUpdateManyInput = {
   postedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-}
-
-export type StringNullableListFilter<$PrismaModel = never> = {
-  equals?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel> | null
-  has?: string | Prisma.StringFieldRefInput<$PrismaModel> | null
-  hasEvery?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel>
-  hasSome?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel>
-  isEmpty?: boolean
 }
 
 export type JobCountOrderByAggregateInput = {
@@ -647,6 +653,11 @@ export type JobScalarRelationFilter = {
   isNot?: Prisma.JobWhereInput
 }
 
+export type JobNullableScalarRelationFilter = {
+  is?: Prisma.JobWhereInput | null
+  isNot?: Prisma.JobWhereInput | null
+}
+
 export type JobCreateskillsRequiredInput = {
   set: string[]
 }
@@ -654,6 +665,20 @@ export type JobCreateskillsRequiredInput = {
 export type JobUpdateskillsRequiredInput = {
   set?: string[]
   push?: string | string[]
+}
+
+export type JobCreateNestedOneWithoutJobSkillsInput = {
+  create?: Prisma.XOR<Prisma.JobCreateWithoutJobSkillsInput, Prisma.JobUncheckedCreateWithoutJobSkillsInput>
+  connectOrCreate?: Prisma.JobCreateOrConnectWithoutJobSkillsInput
+  connect?: Prisma.JobWhereUniqueInput
+}
+
+export type JobUpdateOneRequiredWithoutJobSkillsNestedInput = {
+  create?: Prisma.XOR<Prisma.JobCreateWithoutJobSkillsInput, Prisma.JobUncheckedCreateWithoutJobSkillsInput>
+  connectOrCreate?: Prisma.JobCreateOrConnectWithoutJobSkillsInput
+  upsert?: Prisma.JobUpsertWithoutJobSkillsInput
+  connect?: Prisma.JobWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.JobUpdateToOneWithWhereWithoutJobSkillsInput, Prisma.JobUpdateWithoutJobSkillsInput>, Prisma.JobUncheckedUpdateWithoutJobSkillsInput>
 }
 
 export type JobCreateNestedOneWithoutJobMatchesInput = {
@@ -698,6 +723,134 @@ export type JobUpdateOneRequiredWithoutApplicationsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.JobUpdateToOneWithWhereWithoutApplicationsInput, Prisma.JobUpdateWithoutApplicationsInput>, Prisma.JobUncheckedUpdateWithoutApplicationsInput>
 }
 
+export type JobCreateNestedOneWithoutInterviewSessionsInput = {
+  create?: Prisma.XOR<Prisma.JobCreateWithoutInterviewSessionsInput, Prisma.JobUncheckedCreateWithoutInterviewSessionsInput>
+  connectOrCreate?: Prisma.JobCreateOrConnectWithoutInterviewSessionsInput
+  connect?: Prisma.JobWhereUniqueInput
+}
+
+export type JobUpdateOneWithoutInterviewSessionsNestedInput = {
+  create?: Prisma.XOR<Prisma.JobCreateWithoutInterviewSessionsInput, Prisma.JobUncheckedCreateWithoutInterviewSessionsInput>
+  connectOrCreate?: Prisma.JobCreateOrConnectWithoutInterviewSessionsInput
+  upsert?: Prisma.JobUpsertWithoutInterviewSessionsInput
+  disconnect?: Prisma.JobWhereInput | boolean
+  delete?: Prisma.JobWhereInput | boolean
+  connect?: Prisma.JobWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.JobUpdateToOneWithWhereWithoutInterviewSessionsInput, Prisma.JobUpdateWithoutInterviewSessionsInput>, Prisma.JobUncheckedUpdateWithoutInterviewSessionsInput>
+}
+
+export type JobCreateWithoutJobSkillsInput = {
+  id?: string
+  title: string
+  company: string
+  location?: string | null
+  employmentType?: string | null
+  remoteType?: string | null
+  salaryMin?: number | null
+  salaryMax?: number | null
+  currency?: string
+  description: string
+  requirements?: string | null
+  skillsRequired?: Prisma.JobCreateskillsRequiredInput | string[]
+  sourceUrl?: string | null
+  isActive?: boolean
+  postedAt?: Date | string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  jobMatches?: Prisma.JobMatchCreateNestedManyWithoutJobInput
+  savedJobs?: Prisma.SavedJobCreateNestedManyWithoutJobInput
+  applications?: Prisma.ApplicationCreateNestedManyWithoutJobInput
+  interviewSessions?: Prisma.InterviewSessionCreateNestedManyWithoutJobInput
+}
+
+export type JobUncheckedCreateWithoutJobSkillsInput = {
+  id?: string
+  title: string
+  company: string
+  location?: string | null
+  employmentType?: string | null
+  remoteType?: string | null
+  salaryMin?: number | null
+  salaryMax?: number | null
+  currency?: string
+  description: string
+  requirements?: string | null
+  skillsRequired?: Prisma.JobCreateskillsRequiredInput | string[]
+  sourceUrl?: string | null
+  isActive?: boolean
+  postedAt?: Date | string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  jobMatches?: Prisma.JobMatchUncheckedCreateNestedManyWithoutJobInput
+  savedJobs?: Prisma.SavedJobUncheckedCreateNestedManyWithoutJobInput
+  applications?: Prisma.ApplicationUncheckedCreateNestedManyWithoutJobInput
+  interviewSessions?: Prisma.InterviewSessionUncheckedCreateNestedManyWithoutJobInput
+}
+
+export type JobCreateOrConnectWithoutJobSkillsInput = {
+  where: Prisma.JobWhereUniqueInput
+  create: Prisma.XOR<Prisma.JobCreateWithoutJobSkillsInput, Prisma.JobUncheckedCreateWithoutJobSkillsInput>
+}
+
+export type JobUpsertWithoutJobSkillsInput = {
+  update: Prisma.XOR<Prisma.JobUpdateWithoutJobSkillsInput, Prisma.JobUncheckedUpdateWithoutJobSkillsInput>
+  create: Prisma.XOR<Prisma.JobCreateWithoutJobSkillsInput, Prisma.JobUncheckedCreateWithoutJobSkillsInput>
+  where?: Prisma.JobWhereInput
+}
+
+export type JobUpdateToOneWithWhereWithoutJobSkillsInput = {
+  where?: Prisma.JobWhereInput
+  data: Prisma.XOR<Prisma.JobUpdateWithoutJobSkillsInput, Prisma.JobUncheckedUpdateWithoutJobSkillsInput>
+}
+
+export type JobUpdateWithoutJobSkillsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  company?: Prisma.StringFieldUpdateOperationsInput | string
+  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  employmentType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  remoteType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  salaryMin?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  salaryMax?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  requirements?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  skillsRequired?: Prisma.JobUpdateskillsRequiredInput | string[]
+  sourceUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  postedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  jobMatches?: Prisma.JobMatchUpdateManyWithoutJobNestedInput
+  savedJobs?: Prisma.SavedJobUpdateManyWithoutJobNestedInput
+  applications?: Prisma.ApplicationUpdateManyWithoutJobNestedInput
+  interviewSessions?: Prisma.InterviewSessionUpdateManyWithoutJobNestedInput
+}
+
+export type JobUncheckedUpdateWithoutJobSkillsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  company?: Prisma.StringFieldUpdateOperationsInput | string
+  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  employmentType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  remoteType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  salaryMin?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  salaryMax?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  requirements?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  skillsRequired?: Prisma.JobUpdateskillsRequiredInput | string[]
+  sourceUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  postedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  jobMatches?: Prisma.JobMatchUncheckedUpdateManyWithoutJobNestedInput
+  savedJobs?: Prisma.SavedJobUncheckedUpdateManyWithoutJobNestedInput
+  applications?: Prisma.ApplicationUncheckedUpdateManyWithoutJobNestedInput
+  interviewSessions?: Prisma.InterviewSessionUncheckedUpdateManyWithoutJobNestedInput
+}
+
 export type JobCreateWithoutJobMatchesInput = {
   id?: string
   title: string
@@ -716,8 +869,10 @@ export type JobCreateWithoutJobMatchesInput = {
   postedAt?: Date | string
   createdAt?: Date | string
   updatedAt?: Date | string
+  jobSkills?: Prisma.JobSkillCreateNestedManyWithoutJobInput
   savedJobs?: Prisma.SavedJobCreateNestedManyWithoutJobInput
   applications?: Prisma.ApplicationCreateNestedManyWithoutJobInput
+  interviewSessions?: Prisma.InterviewSessionCreateNestedManyWithoutJobInput
 }
 
 export type JobUncheckedCreateWithoutJobMatchesInput = {
@@ -738,8 +893,10 @@ export type JobUncheckedCreateWithoutJobMatchesInput = {
   postedAt?: Date | string
   createdAt?: Date | string
   updatedAt?: Date | string
+  jobSkills?: Prisma.JobSkillUncheckedCreateNestedManyWithoutJobInput
   savedJobs?: Prisma.SavedJobUncheckedCreateNestedManyWithoutJobInput
   applications?: Prisma.ApplicationUncheckedCreateNestedManyWithoutJobInput
+  interviewSessions?: Prisma.InterviewSessionUncheckedCreateNestedManyWithoutJobInput
 }
 
 export type JobCreateOrConnectWithoutJobMatchesInput = {
@@ -776,8 +933,10 @@ export type JobUpdateWithoutJobMatchesInput = {
   postedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  jobSkills?: Prisma.JobSkillUpdateManyWithoutJobNestedInput
   savedJobs?: Prisma.SavedJobUpdateManyWithoutJobNestedInput
   applications?: Prisma.ApplicationUpdateManyWithoutJobNestedInput
+  interviewSessions?: Prisma.InterviewSessionUpdateManyWithoutJobNestedInput
 }
 
 export type JobUncheckedUpdateWithoutJobMatchesInput = {
@@ -798,8 +957,10 @@ export type JobUncheckedUpdateWithoutJobMatchesInput = {
   postedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  jobSkills?: Prisma.JobSkillUncheckedUpdateManyWithoutJobNestedInput
   savedJobs?: Prisma.SavedJobUncheckedUpdateManyWithoutJobNestedInput
   applications?: Prisma.ApplicationUncheckedUpdateManyWithoutJobNestedInput
+  interviewSessions?: Prisma.InterviewSessionUncheckedUpdateManyWithoutJobNestedInput
 }
 
 export type JobCreateWithoutSavedJobsInput = {
@@ -820,8 +981,10 @@ export type JobCreateWithoutSavedJobsInput = {
   postedAt?: Date | string
   createdAt?: Date | string
   updatedAt?: Date | string
+  jobSkills?: Prisma.JobSkillCreateNestedManyWithoutJobInput
   jobMatches?: Prisma.JobMatchCreateNestedManyWithoutJobInput
   applications?: Prisma.ApplicationCreateNestedManyWithoutJobInput
+  interviewSessions?: Prisma.InterviewSessionCreateNestedManyWithoutJobInput
 }
 
 export type JobUncheckedCreateWithoutSavedJobsInput = {
@@ -842,8 +1005,10 @@ export type JobUncheckedCreateWithoutSavedJobsInput = {
   postedAt?: Date | string
   createdAt?: Date | string
   updatedAt?: Date | string
+  jobSkills?: Prisma.JobSkillUncheckedCreateNestedManyWithoutJobInput
   jobMatches?: Prisma.JobMatchUncheckedCreateNestedManyWithoutJobInput
   applications?: Prisma.ApplicationUncheckedCreateNestedManyWithoutJobInput
+  interviewSessions?: Prisma.InterviewSessionUncheckedCreateNestedManyWithoutJobInput
 }
 
 export type JobCreateOrConnectWithoutSavedJobsInput = {
@@ -880,8 +1045,10 @@ export type JobUpdateWithoutSavedJobsInput = {
   postedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  jobSkills?: Prisma.JobSkillUpdateManyWithoutJobNestedInput
   jobMatches?: Prisma.JobMatchUpdateManyWithoutJobNestedInput
   applications?: Prisma.ApplicationUpdateManyWithoutJobNestedInput
+  interviewSessions?: Prisma.InterviewSessionUpdateManyWithoutJobNestedInput
 }
 
 export type JobUncheckedUpdateWithoutSavedJobsInput = {
@@ -902,8 +1069,10 @@ export type JobUncheckedUpdateWithoutSavedJobsInput = {
   postedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  jobSkills?: Prisma.JobSkillUncheckedUpdateManyWithoutJobNestedInput
   jobMatches?: Prisma.JobMatchUncheckedUpdateManyWithoutJobNestedInput
   applications?: Prisma.ApplicationUncheckedUpdateManyWithoutJobNestedInput
+  interviewSessions?: Prisma.InterviewSessionUncheckedUpdateManyWithoutJobNestedInput
 }
 
 export type JobCreateWithoutApplicationsInput = {
@@ -924,8 +1093,10 @@ export type JobCreateWithoutApplicationsInput = {
   postedAt?: Date | string
   createdAt?: Date | string
   updatedAt?: Date | string
+  jobSkills?: Prisma.JobSkillCreateNestedManyWithoutJobInput
   jobMatches?: Prisma.JobMatchCreateNestedManyWithoutJobInput
   savedJobs?: Prisma.SavedJobCreateNestedManyWithoutJobInput
+  interviewSessions?: Prisma.InterviewSessionCreateNestedManyWithoutJobInput
 }
 
 export type JobUncheckedCreateWithoutApplicationsInput = {
@@ -946,8 +1117,10 @@ export type JobUncheckedCreateWithoutApplicationsInput = {
   postedAt?: Date | string
   createdAt?: Date | string
   updatedAt?: Date | string
+  jobSkills?: Prisma.JobSkillUncheckedCreateNestedManyWithoutJobInput
   jobMatches?: Prisma.JobMatchUncheckedCreateNestedManyWithoutJobInput
   savedJobs?: Prisma.SavedJobUncheckedCreateNestedManyWithoutJobInput
+  interviewSessions?: Prisma.InterviewSessionUncheckedCreateNestedManyWithoutJobInput
 }
 
 export type JobCreateOrConnectWithoutApplicationsInput = {
@@ -984,8 +1157,10 @@ export type JobUpdateWithoutApplicationsInput = {
   postedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  jobSkills?: Prisma.JobSkillUpdateManyWithoutJobNestedInput
   jobMatches?: Prisma.JobMatchUpdateManyWithoutJobNestedInput
   savedJobs?: Prisma.SavedJobUpdateManyWithoutJobNestedInput
+  interviewSessions?: Prisma.InterviewSessionUpdateManyWithoutJobNestedInput
 }
 
 export type JobUncheckedUpdateWithoutApplicationsInput = {
@@ -1006,8 +1181,122 @@ export type JobUncheckedUpdateWithoutApplicationsInput = {
   postedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  jobSkills?: Prisma.JobSkillUncheckedUpdateManyWithoutJobNestedInput
   jobMatches?: Prisma.JobMatchUncheckedUpdateManyWithoutJobNestedInput
   savedJobs?: Prisma.SavedJobUncheckedUpdateManyWithoutJobNestedInput
+  interviewSessions?: Prisma.InterviewSessionUncheckedUpdateManyWithoutJobNestedInput
+}
+
+export type JobCreateWithoutInterviewSessionsInput = {
+  id?: string
+  title: string
+  company: string
+  location?: string | null
+  employmentType?: string | null
+  remoteType?: string | null
+  salaryMin?: number | null
+  salaryMax?: number | null
+  currency?: string
+  description: string
+  requirements?: string | null
+  skillsRequired?: Prisma.JobCreateskillsRequiredInput | string[]
+  sourceUrl?: string | null
+  isActive?: boolean
+  postedAt?: Date | string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  jobSkills?: Prisma.JobSkillCreateNestedManyWithoutJobInput
+  jobMatches?: Prisma.JobMatchCreateNestedManyWithoutJobInput
+  savedJobs?: Prisma.SavedJobCreateNestedManyWithoutJobInput
+  applications?: Prisma.ApplicationCreateNestedManyWithoutJobInput
+}
+
+export type JobUncheckedCreateWithoutInterviewSessionsInput = {
+  id?: string
+  title: string
+  company: string
+  location?: string | null
+  employmentType?: string | null
+  remoteType?: string | null
+  salaryMin?: number | null
+  salaryMax?: number | null
+  currency?: string
+  description: string
+  requirements?: string | null
+  skillsRequired?: Prisma.JobCreateskillsRequiredInput | string[]
+  sourceUrl?: string | null
+  isActive?: boolean
+  postedAt?: Date | string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  jobSkills?: Prisma.JobSkillUncheckedCreateNestedManyWithoutJobInput
+  jobMatches?: Prisma.JobMatchUncheckedCreateNestedManyWithoutJobInput
+  savedJobs?: Prisma.SavedJobUncheckedCreateNestedManyWithoutJobInput
+  applications?: Prisma.ApplicationUncheckedCreateNestedManyWithoutJobInput
+}
+
+export type JobCreateOrConnectWithoutInterviewSessionsInput = {
+  where: Prisma.JobWhereUniqueInput
+  create: Prisma.XOR<Prisma.JobCreateWithoutInterviewSessionsInput, Prisma.JobUncheckedCreateWithoutInterviewSessionsInput>
+}
+
+export type JobUpsertWithoutInterviewSessionsInput = {
+  update: Prisma.XOR<Prisma.JobUpdateWithoutInterviewSessionsInput, Prisma.JobUncheckedUpdateWithoutInterviewSessionsInput>
+  create: Prisma.XOR<Prisma.JobCreateWithoutInterviewSessionsInput, Prisma.JobUncheckedCreateWithoutInterviewSessionsInput>
+  where?: Prisma.JobWhereInput
+}
+
+export type JobUpdateToOneWithWhereWithoutInterviewSessionsInput = {
+  where?: Prisma.JobWhereInput
+  data: Prisma.XOR<Prisma.JobUpdateWithoutInterviewSessionsInput, Prisma.JobUncheckedUpdateWithoutInterviewSessionsInput>
+}
+
+export type JobUpdateWithoutInterviewSessionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  company?: Prisma.StringFieldUpdateOperationsInput | string
+  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  employmentType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  remoteType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  salaryMin?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  salaryMax?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  requirements?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  skillsRequired?: Prisma.JobUpdateskillsRequiredInput | string[]
+  sourceUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  postedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  jobSkills?: Prisma.JobSkillUpdateManyWithoutJobNestedInput
+  jobMatches?: Prisma.JobMatchUpdateManyWithoutJobNestedInput
+  savedJobs?: Prisma.SavedJobUpdateManyWithoutJobNestedInput
+  applications?: Prisma.ApplicationUpdateManyWithoutJobNestedInput
+}
+
+export type JobUncheckedUpdateWithoutInterviewSessionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  company?: Prisma.StringFieldUpdateOperationsInput | string
+  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  employmentType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  remoteType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  salaryMin?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  salaryMax?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  requirements?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  skillsRequired?: Prisma.JobUpdateskillsRequiredInput | string[]
+  sourceUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  postedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  jobSkills?: Prisma.JobSkillUncheckedUpdateManyWithoutJobNestedInput
+  jobMatches?: Prisma.JobMatchUncheckedUpdateManyWithoutJobNestedInput
+  savedJobs?: Prisma.SavedJobUncheckedUpdateManyWithoutJobNestedInput
+  applications?: Prisma.ApplicationUncheckedUpdateManyWithoutJobNestedInput
 }
 
 
@@ -1016,15 +1305,19 @@ export type JobUncheckedUpdateWithoutApplicationsInput = {
  */
 
 export type JobCountOutputType = {
+  jobSkills: number
   jobMatches: number
   savedJobs: number
   applications: number
+  interviewSessions: number
 }
 
 export type JobCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  jobSkills?: boolean | JobCountOutputTypeCountJobSkillsArgs
   jobMatches?: boolean | JobCountOutputTypeCountJobMatchesArgs
   savedJobs?: boolean | JobCountOutputTypeCountSavedJobsArgs
   applications?: boolean | JobCountOutputTypeCountApplicationsArgs
+  interviewSessions?: boolean | JobCountOutputTypeCountInterviewSessionsArgs
 }
 
 /**
@@ -1035,6 +1328,13 @@ export type JobCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensio
    * Select specific fields to fetch from the JobCountOutputType
    */
   select?: Prisma.JobCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * JobCountOutputType without action
+ */
+export type JobCountOutputTypeCountJobSkillsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.JobSkillWhereInput
 }
 
 /**
@@ -1058,6 +1358,13 @@ export type JobCountOutputTypeCountApplicationsArgs<ExtArgs extends runtime.Type
   where?: Prisma.ApplicationWhereInput
 }
 
+/**
+ * JobCountOutputType without action
+ */
+export type JobCountOutputTypeCountInterviewSessionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.InterviewSessionWhereInput
+}
+
 
 export type JobSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1077,9 +1384,11 @@ export type JobSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = ru
   postedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  jobSkills?: boolean | Prisma.Job$jobSkillsArgs<ExtArgs>
   jobMatches?: boolean | Prisma.Job$jobMatchesArgs<ExtArgs>
   savedJobs?: boolean | Prisma.Job$savedJobsArgs<ExtArgs>
   applications?: boolean | Prisma.Job$applicationsArgs<ExtArgs>
+  interviewSessions?: boolean | Prisma.Job$interviewSessionsArgs<ExtArgs>
   _count?: boolean | Prisma.JobCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["job"]>
 
@@ -1145,9 +1454,11 @@ export type JobSelectScalar = {
 
 export type JobOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "title" | "company" | "location" | "employmentType" | "remoteType" | "salaryMin" | "salaryMax" | "currency" | "description" | "requirements" | "skillsRequired" | "sourceUrl" | "isActive" | "postedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["job"]>
 export type JobInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  jobSkills?: boolean | Prisma.Job$jobSkillsArgs<ExtArgs>
   jobMatches?: boolean | Prisma.Job$jobMatchesArgs<ExtArgs>
   savedJobs?: boolean | Prisma.Job$savedJobsArgs<ExtArgs>
   applications?: boolean | Prisma.Job$applicationsArgs<ExtArgs>
+  interviewSessions?: boolean | Prisma.Job$interviewSessionsArgs<ExtArgs>
   _count?: boolean | Prisma.JobCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type JobIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -1156,9 +1467,11 @@ export type JobIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
 export type $JobPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Job"
   objects: {
+    jobSkills: Prisma.$JobSkillPayload<ExtArgs>[]
     jobMatches: Prisma.$JobMatchPayload<ExtArgs>[]
     savedJobs: Prisma.$SavedJobPayload<ExtArgs>[]
     applications: Prisma.$ApplicationPayload<ExtArgs>[]
+    interviewSessions: Prisma.$InterviewSessionPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1572,9 +1885,11 @@ readonly fields: JobFieldRefs;
  */
 export interface Prisma__JobClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  jobSkills<T extends Prisma.Job$jobSkillsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Job$jobSkillsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$JobSkillPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   jobMatches<T extends Prisma.Job$jobMatchesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Job$jobMatchesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$JobMatchPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   savedJobs<T extends Prisma.Job$savedJobsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Job$savedJobsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SavedJobPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   applications<T extends Prisma.Job$applicationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Job$applicationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ApplicationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  interviewSessions<T extends Prisma.Job$interviewSessionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Job$interviewSessionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InterviewSessionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2014,6 +2329,30 @@ export type JobDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.InternalA
 }
 
 /**
+ * Job.jobSkills
+ */
+export type Job$jobSkillsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the JobSkill
+   */
+  select?: Prisma.JobSkillSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the JobSkill
+   */
+  omit?: Prisma.JobSkillOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.JobSkillInclude<ExtArgs> | null
+  where?: Prisma.JobSkillWhereInput
+  orderBy?: Prisma.JobSkillOrderByWithRelationInput | Prisma.JobSkillOrderByWithRelationInput[]
+  cursor?: Prisma.JobSkillWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.JobSkillScalarFieldEnum | Prisma.JobSkillScalarFieldEnum[]
+}
+
+/**
  * Job.jobMatches
  */
 export type Job$jobMatchesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2083,6 +2422,30 @@ export type Job$applicationsArgs<ExtArgs extends runtime.Types.Extensions.Intern
   take?: number
   skip?: number
   distinct?: Prisma.ApplicationScalarFieldEnum | Prisma.ApplicationScalarFieldEnum[]
+}
+
+/**
+ * Job.interviewSessions
+ */
+export type Job$interviewSessionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the InterviewSession
+   */
+  select?: Prisma.InterviewSessionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the InterviewSession
+   */
+  omit?: Prisma.InterviewSessionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.InterviewSessionInclude<ExtArgs> | null
+  where?: Prisma.InterviewSessionWhereInput
+  orderBy?: Prisma.InterviewSessionOrderByWithRelationInput | Prisma.InterviewSessionOrderByWithRelationInput[]
+  cursor?: Prisma.InterviewSessionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.InterviewSessionScalarFieldEnum | Prisma.InterviewSessionScalarFieldEnum[]
 }
 
 /**

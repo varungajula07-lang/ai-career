@@ -62,10 +62,25 @@ export type Account = Prisma.AccountModel
  */
 export type Verification = Prisma.VerificationModel
 /**
+ * Model UserPreference
+ * 
+ */
+export type UserPreference = Prisma.UserPreferenceModel
+/**
  * Model Resume
  * 
  */
 export type Resume = Prisma.ResumeModel
+/**
+ * Model ResumeVersion
+ * 
+ */
+export type ResumeVersion = Prisma.ResumeVersionModel
+/**
+ * Model ResumeAnalysis
+ * 
+ */
+export type ResumeAnalysis = Prisma.ResumeAnalysisModel
 /**
  * Model Skill
  * 
@@ -82,10 +97,80 @@ export type Education = Prisma.EducationModel
  */
 export type Experience = Prisma.ExperienceModel
 /**
+ * Model CareerCategory
+ * 
+ */
+export type CareerCategory = Prisma.CareerCategoryModel
+/**
+ * Model CareerPath
+ * 
+ */
+export type CareerPath = Prisma.CareerPathModel
+/**
+ * Model CareerRequirement
+ * 
+ */
+export type CareerRequirement = Prisma.CareerRequirementModel
+/**
+ * Model AssessmentQuestion
+ * 
+ */
+export type AssessmentQuestion = Prisma.AssessmentQuestionModel
+/**
+ * Model Assessment
+ * 
+ */
+export type Assessment = Prisma.AssessmentModel
+/**
+ * Model AssessmentAnswer
+ * 
+ */
+export type AssessmentAnswer = Prisma.AssessmentAnswerModel
+/**
+ * Model CareerRecommendation
+ * 
+ */
+export type CareerRecommendation = Prisma.CareerRecommendationModel
+/**
+ * Model Roadmap
+ * 
+ */
+export type Roadmap = Prisma.RoadmapModel
+/**
+ * Model RoadmapStage
+ * 
+ */
+export type RoadmapStage = Prisma.RoadmapStageModel
+/**
+ * Model RoadmapTask
+ * 
+ */
+export type RoadmapTask = Prisma.RoadmapTaskModel
+/**
+ * Model UserProgress
+ * 
+ */
+export type UserProgress = Prisma.UserProgressModel
+/**
+ * Model Resource
+ * 
+ */
+export type Resource = Prisma.ResourceModel
+/**
+ * Model SavedResource
+ * 
+ */
+export type SavedResource = Prisma.SavedResourceModel
+/**
  * Model Job
  * 
  */
 export type Job = Prisma.JobModel
+/**
+ * Model JobSkill
+ * 
+ */
+export type JobSkill = Prisma.JobSkillModel
 /**
  * Model JobMatch
  * 
@@ -101,3 +186,58 @@ export type SavedJob = Prisma.SavedJobModel
  * 
  */
 export type Application = Prisma.ApplicationModel
+/**
+ * Model Project
+ * 
+ */
+export type Project = Prisma.ProjectModel
+/**
+ * Model UserProject
+ * 
+ */
+export type UserProject = Prisma.UserProjectModel
+/**
+ * Model InterviewQuestion
+ * 
+ */
+export type InterviewQuestion = Prisma.InterviewQuestionModel
+/**
+ * Model InterviewSession
+ * 
+ */
+export type InterviewSession = Prisma.InterviewSessionModel
+/**
+ * Model InterviewAnswer
+ * 
+ */
+export type InterviewAnswer = Prisma.InterviewAnswerModel
+/**
+ * Model MentorConversation
+ * 
+ */
+export type MentorConversation = Prisma.MentorConversationModel
+/**
+ * Model MentorMessage
+ * 
+ */
+export type MentorMessage = Prisma.MentorMessageModel
+/**
+ * Model Notification
+ * 
+ */
+export type Notification = Prisma.NotificationModel
+/**
+ * Model AIUsageLog
+ * 
+ */
+export type AIUsageLog = Prisma.AIUsageLogModel
+/**
+ * Model Feedback
+ * 
+ */
+export type Feedback = Prisma.FeedbackModel
+/**
+ * Model AdminAuditLog
+ * 
+ */
+export type AdminAuditLog = Prisma.AdminAuditLogModel

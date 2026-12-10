@@ -275,6 +275,8 @@ export type ResumeWhereInput = {
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   jobMatches?: Prisma.JobMatchListRelationFilter
   applications?: Prisma.ApplicationListRelationFilter
+  versions?: Prisma.ResumeVersionListRelationFilter
+  analyses?: Prisma.ResumeAnalysisListRelationFilter
 }
 
 export type ResumeOrderByWithRelationInput = {
@@ -293,6 +295,8 @@ export type ResumeOrderByWithRelationInput = {
   user?: Prisma.UserOrderByWithRelationInput
   jobMatches?: Prisma.JobMatchOrderByRelationAggregateInput
   applications?: Prisma.ApplicationOrderByRelationAggregateInput
+  versions?: Prisma.ResumeVersionOrderByRelationAggregateInput
+  analyses?: Prisma.ResumeAnalysisOrderByRelationAggregateInput
 }
 
 export type ResumeWhereUniqueInput = Prisma.AtLeast<{
@@ -314,6 +318,8 @@ export type ResumeWhereUniqueInput = Prisma.AtLeast<{
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   jobMatches?: Prisma.JobMatchListRelationFilter
   applications?: Prisma.ApplicationListRelationFilter
+  versions?: Prisma.ResumeVersionListRelationFilter
+  analyses?: Prisma.ResumeAnalysisListRelationFilter
 }, "id" | "storageKey">
 
 export type ResumeOrderByWithAggregationInput = {
@@ -369,6 +375,8 @@ export type ResumeCreateInput = {
   user: Prisma.UserCreateNestedOneWithoutResumesInput
   jobMatches?: Prisma.JobMatchCreateNestedManyWithoutResumeInput
   applications?: Prisma.ApplicationCreateNestedManyWithoutResumeInput
+  versions?: Prisma.ResumeVersionCreateNestedManyWithoutResumeInput
+  analyses?: Prisma.ResumeAnalysisCreateNestedManyWithoutResumeInput
 }
 
 export type ResumeUncheckedCreateInput = {
@@ -386,6 +394,8 @@ export type ResumeUncheckedCreateInput = {
   updatedAt?: Date | string
   jobMatches?: Prisma.JobMatchUncheckedCreateNestedManyWithoutResumeInput
   applications?: Prisma.ApplicationUncheckedCreateNestedManyWithoutResumeInput
+  versions?: Prisma.ResumeVersionUncheckedCreateNestedManyWithoutResumeInput
+  analyses?: Prisma.ResumeAnalysisUncheckedCreateNestedManyWithoutResumeInput
 }
 
 export type ResumeUpdateInput = {
@@ -403,6 +413,8 @@ export type ResumeUpdateInput = {
   user?: Prisma.UserUpdateOneRequiredWithoutResumesNestedInput
   jobMatches?: Prisma.JobMatchUpdateManyWithoutResumeNestedInput
   applications?: Prisma.ApplicationUpdateManyWithoutResumeNestedInput
+  versions?: Prisma.ResumeVersionUpdateManyWithoutResumeNestedInput
+  analyses?: Prisma.ResumeAnalysisUpdateManyWithoutResumeNestedInput
 }
 
 export type ResumeUncheckedUpdateInput = {
@@ -420,6 +432,8 @@ export type ResumeUncheckedUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   jobMatches?: Prisma.JobMatchUncheckedUpdateManyWithoutResumeNestedInput
   applications?: Prisma.ApplicationUncheckedUpdateManyWithoutResumeNestedInput
+  versions?: Prisma.ResumeVersionUncheckedUpdateManyWithoutResumeNestedInput
+  analyses?: Prisma.ResumeAnalysisUncheckedUpdateManyWithoutResumeNestedInput
 }
 
 export type ResumeCreateManyInput = {
@@ -529,6 +543,11 @@ export type ResumeSumOrderByAggregateInput = {
   sizeBytes?: Prisma.SortOrder
 }
 
+export type ResumeScalarRelationFilter = {
+  is?: Prisma.ResumeWhereInput
+  isNot?: Prisma.ResumeWhereInput
+}
+
 export type ResumeNullableScalarRelationFilter = {
   is?: Prisma.ResumeWhereInput | null
   isNot?: Prisma.ResumeWhereInput | null
@@ -584,6 +603,34 @@ export type IntFieldUpdateOperationsInput = {
   divide?: number
 }
 
+export type ResumeCreateNestedOneWithoutVersionsInput = {
+  create?: Prisma.XOR<Prisma.ResumeCreateWithoutVersionsInput, Prisma.ResumeUncheckedCreateWithoutVersionsInput>
+  connectOrCreate?: Prisma.ResumeCreateOrConnectWithoutVersionsInput
+  connect?: Prisma.ResumeWhereUniqueInput
+}
+
+export type ResumeUpdateOneRequiredWithoutVersionsNestedInput = {
+  create?: Prisma.XOR<Prisma.ResumeCreateWithoutVersionsInput, Prisma.ResumeUncheckedCreateWithoutVersionsInput>
+  connectOrCreate?: Prisma.ResumeCreateOrConnectWithoutVersionsInput
+  upsert?: Prisma.ResumeUpsertWithoutVersionsInput
+  connect?: Prisma.ResumeWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ResumeUpdateToOneWithWhereWithoutVersionsInput, Prisma.ResumeUpdateWithoutVersionsInput>, Prisma.ResumeUncheckedUpdateWithoutVersionsInput>
+}
+
+export type ResumeCreateNestedOneWithoutAnalysesInput = {
+  create?: Prisma.XOR<Prisma.ResumeCreateWithoutAnalysesInput, Prisma.ResumeUncheckedCreateWithoutAnalysesInput>
+  connectOrCreate?: Prisma.ResumeCreateOrConnectWithoutAnalysesInput
+  connect?: Prisma.ResumeWhereUniqueInput
+}
+
+export type ResumeUpdateOneRequiredWithoutAnalysesNestedInput = {
+  create?: Prisma.XOR<Prisma.ResumeCreateWithoutAnalysesInput, Prisma.ResumeUncheckedCreateWithoutAnalysesInput>
+  connectOrCreate?: Prisma.ResumeCreateOrConnectWithoutAnalysesInput
+  upsert?: Prisma.ResumeUpsertWithoutAnalysesInput
+  connect?: Prisma.ResumeWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ResumeUpdateToOneWithWhereWithoutAnalysesInput, Prisma.ResumeUpdateWithoutAnalysesInput>, Prisma.ResumeUncheckedUpdateWithoutAnalysesInput>
+}
+
 export type ResumeCreateNestedOneWithoutJobMatchesInput = {
   create?: Prisma.XOR<Prisma.ResumeCreateWithoutJobMatchesInput, Prisma.ResumeUncheckedCreateWithoutJobMatchesInput>
   connectOrCreate?: Prisma.ResumeCreateOrConnectWithoutJobMatchesInput
@@ -630,6 +677,8 @@ export type ResumeCreateWithoutUserInput = {
   updatedAt?: Date | string
   jobMatches?: Prisma.JobMatchCreateNestedManyWithoutResumeInput
   applications?: Prisma.ApplicationCreateNestedManyWithoutResumeInput
+  versions?: Prisma.ResumeVersionCreateNestedManyWithoutResumeInput
+  analyses?: Prisma.ResumeAnalysisCreateNestedManyWithoutResumeInput
 }
 
 export type ResumeUncheckedCreateWithoutUserInput = {
@@ -646,6 +695,8 @@ export type ResumeUncheckedCreateWithoutUserInput = {
   updatedAt?: Date | string
   jobMatches?: Prisma.JobMatchUncheckedCreateNestedManyWithoutResumeInput
   applications?: Prisma.ApplicationUncheckedCreateNestedManyWithoutResumeInput
+  versions?: Prisma.ResumeVersionUncheckedCreateNestedManyWithoutResumeInput
+  analyses?: Prisma.ResumeAnalysisUncheckedCreateNestedManyWithoutResumeInput
 }
 
 export type ResumeCreateOrConnectWithoutUserInput = {
@@ -692,6 +743,182 @@ export type ResumeScalarWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"Resume"> | Date | string
 }
 
+export type ResumeCreateWithoutVersionsInput = {
+  id?: string
+  fileName: string
+  originalName: string
+  mimeType: string
+  sizeBytes: number
+  storageKey: string
+  bucket?: string
+  isPrimary?: boolean
+  parsedText?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  user: Prisma.UserCreateNestedOneWithoutResumesInput
+  jobMatches?: Prisma.JobMatchCreateNestedManyWithoutResumeInput
+  applications?: Prisma.ApplicationCreateNestedManyWithoutResumeInput
+  analyses?: Prisma.ResumeAnalysisCreateNestedManyWithoutResumeInput
+}
+
+export type ResumeUncheckedCreateWithoutVersionsInput = {
+  id?: string
+  userId: string
+  fileName: string
+  originalName: string
+  mimeType: string
+  sizeBytes: number
+  storageKey: string
+  bucket?: string
+  isPrimary?: boolean
+  parsedText?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  jobMatches?: Prisma.JobMatchUncheckedCreateNestedManyWithoutResumeInput
+  applications?: Prisma.ApplicationUncheckedCreateNestedManyWithoutResumeInput
+  analyses?: Prisma.ResumeAnalysisUncheckedCreateNestedManyWithoutResumeInput
+}
+
+export type ResumeCreateOrConnectWithoutVersionsInput = {
+  where: Prisma.ResumeWhereUniqueInput
+  create: Prisma.XOR<Prisma.ResumeCreateWithoutVersionsInput, Prisma.ResumeUncheckedCreateWithoutVersionsInput>
+}
+
+export type ResumeUpsertWithoutVersionsInput = {
+  update: Prisma.XOR<Prisma.ResumeUpdateWithoutVersionsInput, Prisma.ResumeUncheckedUpdateWithoutVersionsInput>
+  create: Prisma.XOR<Prisma.ResumeCreateWithoutVersionsInput, Prisma.ResumeUncheckedCreateWithoutVersionsInput>
+  where?: Prisma.ResumeWhereInput
+}
+
+export type ResumeUpdateToOneWithWhereWithoutVersionsInput = {
+  where?: Prisma.ResumeWhereInput
+  data: Prisma.XOR<Prisma.ResumeUpdateWithoutVersionsInput, Prisma.ResumeUncheckedUpdateWithoutVersionsInput>
+}
+
+export type ResumeUpdateWithoutVersionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  fileName?: Prisma.StringFieldUpdateOperationsInput | string
+  originalName?: Prisma.StringFieldUpdateOperationsInput | string
+  mimeType?: Prisma.StringFieldUpdateOperationsInput | string
+  sizeBytes?: Prisma.IntFieldUpdateOperationsInput | number
+  storageKey?: Prisma.StringFieldUpdateOperationsInput | string
+  bucket?: Prisma.StringFieldUpdateOperationsInput | string
+  isPrimary?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  parsedText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  user?: Prisma.UserUpdateOneRequiredWithoutResumesNestedInput
+  jobMatches?: Prisma.JobMatchUpdateManyWithoutResumeNestedInput
+  applications?: Prisma.ApplicationUpdateManyWithoutResumeNestedInput
+  analyses?: Prisma.ResumeAnalysisUpdateManyWithoutResumeNestedInput
+}
+
+export type ResumeUncheckedUpdateWithoutVersionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  fileName?: Prisma.StringFieldUpdateOperationsInput | string
+  originalName?: Prisma.StringFieldUpdateOperationsInput | string
+  mimeType?: Prisma.StringFieldUpdateOperationsInput | string
+  sizeBytes?: Prisma.IntFieldUpdateOperationsInput | number
+  storageKey?: Prisma.StringFieldUpdateOperationsInput | string
+  bucket?: Prisma.StringFieldUpdateOperationsInput | string
+  isPrimary?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  parsedText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  jobMatches?: Prisma.JobMatchUncheckedUpdateManyWithoutResumeNestedInput
+  applications?: Prisma.ApplicationUncheckedUpdateManyWithoutResumeNestedInput
+  analyses?: Prisma.ResumeAnalysisUncheckedUpdateManyWithoutResumeNestedInput
+}
+
+export type ResumeCreateWithoutAnalysesInput = {
+  id?: string
+  fileName: string
+  originalName: string
+  mimeType: string
+  sizeBytes: number
+  storageKey: string
+  bucket?: string
+  isPrimary?: boolean
+  parsedText?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  user: Prisma.UserCreateNestedOneWithoutResumesInput
+  jobMatches?: Prisma.JobMatchCreateNestedManyWithoutResumeInput
+  applications?: Prisma.ApplicationCreateNestedManyWithoutResumeInput
+  versions?: Prisma.ResumeVersionCreateNestedManyWithoutResumeInput
+}
+
+export type ResumeUncheckedCreateWithoutAnalysesInput = {
+  id?: string
+  userId: string
+  fileName: string
+  originalName: string
+  mimeType: string
+  sizeBytes: number
+  storageKey: string
+  bucket?: string
+  isPrimary?: boolean
+  parsedText?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  jobMatches?: Prisma.JobMatchUncheckedCreateNestedManyWithoutResumeInput
+  applications?: Prisma.ApplicationUncheckedCreateNestedManyWithoutResumeInput
+  versions?: Prisma.ResumeVersionUncheckedCreateNestedManyWithoutResumeInput
+}
+
+export type ResumeCreateOrConnectWithoutAnalysesInput = {
+  where: Prisma.ResumeWhereUniqueInput
+  create: Prisma.XOR<Prisma.ResumeCreateWithoutAnalysesInput, Prisma.ResumeUncheckedCreateWithoutAnalysesInput>
+}
+
+export type ResumeUpsertWithoutAnalysesInput = {
+  update: Prisma.XOR<Prisma.ResumeUpdateWithoutAnalysesInput, Prisma.ResumeUncheckedUpdateWithoutAnalysesInput>
+  create: Prisma.XOR<Prisma.ResumeCreateWithoutAnalysesInput, Prisma.ResumeUncheckedCreateWithoutAnalysesInput>
+  where?: Prisma.ResumeWhereInput
+}
+
+export type ResumeUpdateToOneWithWhereWithoutAnalysesInput = {
+  where?: Prisma.ResumeWhereInput
+  data: Prisma.XOR<Prisma.ResumeUpdateWithoutAnalysesInput, Prisma.ResumeUncheckedUpdateWithoutAnalysesInput>
+}
+
+export type ResumeUpdateWithoutAnalysesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  fileName?: Prisma.StringFieldUpdateOperationsInput | string
+  originalName?: Prisma.StringFieldUpdateOperationsInput | string
+  mimeType?: Prisma.StringFieldUpdateOperationsInput | string
+  sizeBytes?: Prisma.IntFieldUpdateOperationsInput | number
+  storageKey?: Prisma.StringFieldUpdateOperationsInput | string
+  bucket?: Prisma.StringFieldUpdateOperationsInput | string
+  isPrimary?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  parsedText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  user?: Prisma.UserUpdateOneRequiredWithoutResumesNestedInput
+  jobMatches?: Prisma.JobMatchUpdateManyWithoutResumeNestedInput
+  applications?: Prisma.ApplicationUpdateManyWithoutResumeNestedInput
+  versions?: Prisma.ResumeVersionUpdateManyWithoutResumeNestedInput
+}
+
+export type ResumeUncheckedUpdateWithoutAnalysesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  fileName?: Prisma.StringFieldUpdateOperationsInput | string
+  originalName?: Prisma.StringFieldUpdateOperationsInput | string
+  mimeType?: Prisma.StringFieldUpdateOperationsInput | string
+  sizeBytes?: Prisma.IntFieldUpdateOperationsInput | number
+  storageKey?: Prisma.StringFieldUpdateOperationsInput | string
+  bucket?: Prisma.StringFieldUpdateOperationsInput | string
+  isPrimary?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  parsedText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  jobMatches?: Prisma.JobMatchUncheckedUpdateManyWithoutResumeNestedInput
+  applications?: Prisma.ApplicationUncheckedUpdateManyWithoutResumeNestedInput
+  versions?: Prisma.ResumeVersionUncheckedUpdateManyWithoutResumeNestedInput
+}
+
 export type ResumeCreateWithoutJobMatchesInput = {
   id?: string
   fileName: string
@@ -706,6 +933,8 @@ export type ResumeCreateWithoutJobMatchesInput = {
   updatedAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutResumesInput
   applications?: Prisma.ApplicationCreateNestedManyWithoutResumeInput
+  versions?: Prisma.ResumeVersionCreateNestedManyWithoutResumeInput
+  analyses?: Prisma.ResumeAnalysisCreateNestedManyWithoutResumeInput
 }
 
 export type ResumeUncheckedCreateWithoutJobMatchesInput = {
@@ -722,6 +951,8 @@ export type ResumeUncheckedCreateWithoutJobMatchesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   applications?: Prisma.ApplicationUncheckedCreateNestedManyWithoutResumeInput
+  versions?: Prisma.ResumeVersionUncheckedCreateNestedManyWithoutResumeInput
+  analyses?: Prisma.ResumeAnalysisUncheckedCreateNestedManyWithoutResumeInput
 }
 
 export type ResumeCreateOrConnectWithoutJobMatchesInput = {
@@ -754,6 +985,8 @@ export type ResumeUpdateWithoutJobMatchesInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutResumesNestedInput
   applications?: Prisma.ApplicationUpdateManyWithoutResumeNestedInput
+  versions?: Prisma.ResumeVersionUpdateManyWithoutResumeNestedInput
+  analyses?: Prisma.ResumeAnalysisUpdateManyWithoutResumeNestedInput
 }
 
 export type ResumeUncheckedUpdateWithoutJobMatchesInput = {
@@ -770,6 +1003,8 @@ export type ResumeUncheckedUpdateWithoutJobMatchesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   applications?: Prisma.ApplicationUncheckedUpdateManyWithoutResumeNestedInput
+  versions?: Prisma.ResumeVersionUncheckedUpdateManyWithoutResumeNestedInput
+  analyses?: Prisma.ResumeAnalysisUncheckedUpdateManyWithoutResumeNestedInput
 }
 
 export type ResumeCreateWithoutApplicationsInput = {
@@ -786,6 +1021,8 @@ export type ResumeCreateWithoutApplicationsInput = {
   updatedAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutResumesInput
   jobMatches?: Prisma.JobMatchCreateNestedManyWithoutResumeInput
+  versions?: Prisma.ResumeVersionCreateNestedManyWithoutResumeInput
+  analyses?: Prisma.ResumeAnalysisCreateNestedManyWithoutResumeInput
 }
 
 export type ResumeUncheckedCreateWithoutApplicationsInput = {
@@ -802,6 +1039,8 @@ export type ResumeUncheckedCreateWithoutApplicationsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   jobMatches?: Prisma.JobMatchUncheckedCreateNestedManyWithoutResumeInput
+  versions?: Prisma.ResumeVersionUncheckedCreateNestedManyWithoutResumeInput
+  analyses?: Prisma.ResumeAnalysisUncheckedCreateNestedManyWithoutResumeInput
 }
 
 export type ResumeCreateOrConnectWithoutApplicationsInput = {
@@ -834,6 +1073,8 @@ export type ResumeUpdateWithoutApplicationsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutResumesNestedInput
   jobMatches?: Prisma.JobMatchUpdateManyWithoutResumeNestedInput
+  versions?: Prisma.ResumeVersionUpdateManyWithoutResumeNestedInput
+  analyses?: Prisma.ResumeAnalysisUpdateManyWithoutResumeNestedInput
 }
 
 export type ResumeUncheckedUpdateWithoutApplicationsInput = {
@@ -850,6 +1091,8 @@ export type ResumeUncheckedUpdateWithoutApplicationsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   jobMatches?: Prisma.JobMatchUncheckedUpdateManyWithoutResumeNestedInput
+  versions?: Prisma.ResumeVersionUncheckedUpdateManyWithoutResumeNestedInput
+  analyses?: Prisma.ResumeAnalysisUncheckedUpdateManyWithoutResumeNestedInput
 }
 
 export type ResumeCreateManyUserInput = {
@@ -880,6 +1123,8 @@ export type ResumeUpdateWithoutUserInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   jobMatches?: Prisma.JobMatchUpdateManyWithoutResumeNestedInput
   applications?: Prisma.ApplicationUpdateManyWithoutResumeNestedInput
+  versions?: Prisma.ResumeVersionUpdateManyWithoutResumeNestedInput
+  analyses?: Prisma.ResumeAnalysisUpdateManyWithoutResumeNestedInput
 }
 
 export type ResumeUncheckedUpdateWithoutUserInput = {
@@ -896,6 +1141,8 @@ export type ResumeUncheckedUpdateWithoutUserInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   jobMatches?: Prisma.JobMatchUncheckedUpdateManyWithoutResumeNestedInput
   applications?: Prisma.ApplicationUncheckedUpdateManyWithoutResumeNestedInput
+  versions?: Prisma.ResumeVersionUncheckedUpdateManyWithoutResumeNestedInput
+  analyses?: Prisma.ResumeAnalysisUncheckedUpdateManyWithoutResumeNestedInput
 }
 
 export type ResumeUncheckedUpdateManyWithoutUserInput = {
@@ -920,11 +1167,15 @@ export type ResumeUncheckedUpdateManyWithoutUserInput = {
 export type ResumeCountOutputType = {
   jobMatches: number
   applications: number
+  versions: number
+  analyses: number
 }
 
 export type ResumeCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   jobMatches?: boolean | ResumeCountOutputTypeCountJobMatchesArgs
   applications?: boolean | ResumeCountOutputTypeCountApplicationsArgs
+  versions?: boolean | ResumeCountOutputTypeCountVersionsArgs
+  analyses?: boolean | ResumeCountOutputTypeCountAnalysesArgs
 }
 
 /**
@@ -951,6 +1202,20 @@ export type ResumeCountOutputTypeCountApplicationsArgs<ExtArgs extends runtime.T
   where?: Prisma.ApplicationWhereInput
 }
 
+/**
+ * ResumeCountOutputType without action
+ */
+export type ResumeCountOutputTypeCountVersionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ResumeVersionWhereInput
+}
+
+/**
+ * ResumeCountOutputType without action
+ */
+export type ResumeCountOutputTypeCountAnalysesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ResumeAnalysisWhereInput
+}
+
 
 export type ResumeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -968,6 +1233,8 @@ export type ResumeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   jobMatches?: boolean | Prisma.Resume$jobMatchesArgs<ExtArgs>
   applications?: boolean | Prisma.Resume$applicationsArgs<ExtArgs>
+  versions?: boolean | Prisma.Resume$versionsArgs<ExtArgs>
+  analyses?: boolean | Prisma.Resume$analysesArgs<ExtArgs>
   _count?: boolean | Prisma.ResumeCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["resume"]>
 
@@ -1023,6 +1290,8 @@ export type ResumeInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   jobMatches?: boolean | Prisma.Resume$jobMatchesArgs<ExtArgs>
   applications?: boolean | Prisma.Resume$applicationsArgs<ExtArgs>
+  versions?: boolean | Prisma.Resume$versionsArgs<ExtArgs>
+  analyses?: boolean | Prisma.Resume$analysesArgs<ExtArgs>
   _count?: boolean | Prisma.ResumeCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type ResumeIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1038,6 +1307,8 @@ export type $ResumePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
     user: Prisma.$UserPayload<ExtArgs>
     jobMatches: Prisma.$JobMatchPayload<ExtArgs>[]
     applications: Prisma.$ApplicationPayload<ExtArgs>[]
+    versions: Prisma.$ResumeVersionPayload<ExtArgs>[]
+    analyses: Prisma.$ResumeAnalysisPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1449,6 +1720,8 @@ export interface Prisma__ResumeClient<T, Null = never, ExtArgs extends runtime.T
   user<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   jobMatches<T extends Prisma.Resume$jobMatchesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Resume$jobMatchesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$JobMatchPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   applications<T extends Prisma.Resume$applicationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Resume$applicationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ApplicationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  versions<T extends Prisma.Resume$versionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Resume$versionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ResumeVersionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  analyses<T extends Prisma.Resume$analysesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Resume$analysesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ResumeAnalysisPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1936,6 +2209,54 @@ export type Resume$applicationsArgs<ExtArgs extends runtime.Types.Extensions.Int
   take?: number
   skip?: number
   distinct?: Prisma.ApplicationScalarFieldEnum | Prisma.ApplicationScalarFieldEnum[]
+}
+
+/**
+ * Resume.versions
+ */
+export type Resume$versionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ResumeVersion
+   */
+  select?: Prisma.ResumeVersionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ResumeVersion
+   */
+  omit?: Prisma.ResumeVersionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ResumeVersionInclude<ExtArgs> | null
+  where?: Prisma.ResumeVersionWhereInput
+  orderBy?: Prisma.ResumeVersionOrderByWithRelationInput | Prisma.ResumeVersionOrderByWithRelationInput[]
+  cursor?: Prisma.ResumeVersionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ResumeVersionScalarFieldEnum | Prisma.ResumeVersionScalarFieldEnum[]
+}
+
+/**
+ * Resume.analyses
+ */
+export type Resume$analysesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ResumeAnalysis
+   */
+  select?: Prisma.ResumeAnalysisSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ResumeAnalysis
+   */
+  omit?: Prisma.ResumeAnalysisOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ResumeAnalysisInclude<ExtArgs> | null
+  where?: Prisma.ResumeAnalysisWhereInput
+  orderBy?: Prisma.ResumeAnalysisOrderByWithRelationInput | Prisma.ResumeAnalysisOrderByWithRelationInput[]
+  cursor?: Prisma.ResumeAnalysisWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ResumeAnalysisScalarFieldEnum | Prisma.ResumeAnalysisScalarFieldEnum[]
 }
 
 /**
